@@ -1,0 +1,35 @@
+<nav class="bg-[#3B281E] text-[#F5EFE6] flex items-center justify-between px-10 py-1">
+  <div class="flex items-center">
+    <div class="w-18 h-18 rounded-full">
+      <img src="LogoKFE.png" alt="Logo KFE" />
+    </div>
+  </div>
+
+  <div class="flex gap-1">
+    <a
+      routerLink="/managementDashboard"
+      routerLinkActive="bg-[#EFE9DC] text-[#3B281E]"
+      class="px-4 py-2 rounded-xl font-semibold text-lg transition-colors hover:bg-[#EFE9DC]/15"
+    >
+      Panel gerencial
+    </a>
+    <a
+      routerLink="/pointOfSale"
+      routerLinkActive="bg-[#EFE9DC] text-[#3B281E]"
+      class="px-4 py-2 rounded-xl font-semibold text-lg transition-colors hover:bg-[#EFE9DC]/15"
+    >
+      Punto de venta
+    </a>
+    <a
+      routerLink="/productos"
+      routerLinkActive="bg-[#EFE9DC] text-[#3B281E]"
+      class="px-4 py-2 rounded-xl font-semibold text-lg transition-colors hover:bg-[#EFE9DC]/15"
+    >
+      Productos
+    </a>
+  </div>
+
+  <div class="text-md text-[#DFD5C5] capitalize">
+    {{ todayLabel }}
+  </div>
+</nav>
