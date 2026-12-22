@@ -1,3 +1,15 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: 'pos', pathMatch: 'full' },
+  {
+    path: 'pos',
+    loadComponent: () =>
+      import('./features/pointOfSales/point-of-sales-page/point-of-sales-page').then(m => m.PosPage)
+  },
+  {
+    path: 'productos',
+    loadComponent: () =>
+      import('./features/products/products-page/products-page').then(m => m.ProductsPage)
+  },
+];

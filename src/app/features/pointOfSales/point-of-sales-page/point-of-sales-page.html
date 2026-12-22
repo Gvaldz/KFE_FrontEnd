@@ -1,0 +1,17 @@
+<app-page-header title="Punto de venta"></app-page-header>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div class="lg:col-span-8">
+    <app-product-filter-bar (filterChange)="onFilterChange($event)"></app-product-filter-bar>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+        <app-product-card (add)="onAddProduct()"></app-product-card>
+      }
+    </div>
+  </div>
+
+  <div class="lg:col-span-4">
+    <app-order-cart (submitSale)="onSubmitSale()"></app-order-cart>
+  </div>
+</div>
