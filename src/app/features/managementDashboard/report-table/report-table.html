@@ -5,7 +5,13 @@
     </div>
     <div>
       <h2 class="text-base font-bold text-[#34251D]">Productos vendidos en el periodo</h2>
-      <p class="text-md text-[#7D6B5A]">Selecciona un rango de fechas</p>
+      <p class="text-md text-[#7D6B5A]">
+        @if (from && to) {
+          {{ from }} — {{ to }}
+        } @else {
+          Selecciona un rango de fechas
+        }
+      </p>
     </div>
   </div>
 
@@ -14,6 +20,8 @@
       <label class="text-md font-semibold text-[#34251D]">Desde</label>
       <input
         type="date"
+        [(ngModel)]="from"
+        (ngModelChange)="onDateChange()"
         class="px-3 py-2 rounded-lg border border-[#E2D9CB] bg-white text-md text-[#34251D] outline-none focus:border-[#34251D]"
       />
     </div>
@@ -21,6 +29,8 @@
       <label class="text-md font-semibold text-[#34251D]">Hasta</label>
       <input
         type="date"
+        [(ngModel)]="to"
+        (ngModelChange)="onDateChange()"
         class="px-3 py-2 rounded-lg border border-[#E2D9CB] bg-white text-md text-[#34251D] outline-none focus:border-[#34251D]"
       />
     </div>
@@ -37,20 +47,30 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-[#ECE2D0] text-md">
-        @for (row of [1, 2, 3]; track row) {
+        @for (row of report?.Products ?? []; track row.ProductID) {
           <tr>
-            <td class="py-3.5 px-4 font-bold text-[#34251D]">Producto {{ row }}</td>
-            <td class="py-3.5 px-4 text-[#7D6B5A]">Categoría</td>
-            <td class="py-3.5 px-4 text-right text-[#34251D]">0</td>
-            <td class="py-3.5 px-4 text-right font-semibold text-[#34251D]">$0.00</td>
+            <td class="py-3.5 px-4 font-bold text-[#34251D]">{{ row.Name }}</td>
+            <td class="py-3.5 px-4 text-[#7D6B5A]">{{ row.Category }}</td>
+            <td class="py-3.5 px-4 text-right text-[#34251D]">{{ row.Units }}</td>
+            <td class="py-3.5 px-4 text-right font-semibold text-[#34251D]">
+              {{ row.Revenue | currency:'MXN':'symbol':'1.2-2' }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="py-6 px-4 text-center text-[#7D6B5A]">
+              No hay ventas en este periodo.
+            </td>
           </tr>
         }
       </tbody>
       <tfoot>
         <tr class="border-t-2 border-[#E2D9CB] font-bold text-md text-[#34251D]">
           <td class="py-3.5 px-4" colspan="2">Total</td>
-          <td class="py-3.5 px-4 text-right">0</td>
-          <td class="py-3.5 px-4 text-right">$0.00</td>
+          <td class="py-3.5 px-4 text-right">{{ report?.TotalUnits ?? 0 }}</td>
+          <td class="py-3.5 px-4 text-right">
+            {{ (report?.TotalRevenue ?? 0) | currency:'MXN':'symbol':'1.2-2' }}
+          </td>
         </tr>
       </tfoot>
     </table>

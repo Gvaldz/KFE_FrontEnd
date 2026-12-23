@@ -1,13 +1,18 @@
 <app-page-header title="Panel gerencial"></app-page-header>
 
-<app-report-table></app-report-table>
+<app-report-table
+  [report]="report()"
+  [from]="from()"
+  [to]="to()"
+  (dateRangeChange)="loadReport($event.from, $event.to)"
+></app-report-table>
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
   <div class="lg:col-span-7">
-    <app-sales-bar-chart></app-sales-bar-chart>
+    <app-sales-bar-chart [products]="report()?.Products ?? []"></app-sales-bar-chart>
   </div>
 
   <div class="lg:col-span-5">
-    <app-top-products-card></app-top-products-card>
+    <app-top-products-card [topProducts]="topProducts()"></app-top-products-card>
   </div>
 </div>

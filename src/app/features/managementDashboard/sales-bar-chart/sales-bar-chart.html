@@ -3,14 +3,16 @@
   <p class="text-md text-[#7D6B5A] mb-5">Compara los productos vendidos en el periodo.</p>
 
   <div class="flex flex-col gap-3.5">
-    @for (bar of [1, 2, 3, 4]; track bar) {
+    @for (item of products; track item.ProductID) {
       <div class="grid grid-cols-12 items-center gap-3 text-sm">
-        <span class="col-span-4 text-[#3B281E] truncate">Producto {{ bar }}</span>
+        <span class="col-span-4 text-[#3B281E] truncate">{{ item.Name }}</span>
         <div class="col-span-6 h-3 rounded-full bg-[#ECE2D0] overflow-hidden">
-          <div class="h-full bg-[#7A4E33] rounded-full w-1/2"></div>
+          <div class="h-full bg-[#7A4E33] rounded-full" [style.width]="getBarWidth(item.Units)"></div>
         </div>
-        <span class="col-span-2 text-right font-semibold text-[#3B281E]">0 u.</span>
+        <span class="col-span-2 text-right font-semibold text-[#3B281E]">{{ item.Units }} u.</span>
       </div>
+    } @empty {
+      <p class="text-sm text-[#7D6B5A]">Sin datos para graficar.</p>
     }
   </div>
 </section>
