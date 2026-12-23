@@ -1,0 +1,40 @@
+<app-page-header title="Productos"></app-page-header>
+
+<section class="bg-white border border-[#E2D9CB] rounded-2xl p-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+    <div>
+      <h2 class="text-lg font-bold text-[#34251D]">Catálogo de productos</h2>
+      <p class="text-md text-[#7D6B5A]">{{ filteredProducts().length }} de {{ products().length }} productos</p>
+    </div>
+    <button
+      type="button"
+      (click)="openCreateModal()"
+      class="px-5 py-2.5 rounded-xl bg-[#34251D] text-white text-md font-semibold hover:bg-[#2A1C15] transition-colors cursor-pointer"
+    >
+      + Nuevo producto
+    </button>
+  </div>
+
+  <app-product-filter-bar (filterChange)="onFilterChange($event)"></app-product-filter-bar>
+
+  <div class="divide-y divide-[#ECE2D0] border-t border-[#ECE2D0]">
+    @for (product of filteredProducts(); track product.ID) {
+      <app-product-row
+        [product]="product"
+        (edit)="openEditModal($event)"
+        (delete)="onDeleteProduct($event)"
+      ></app-product-row>
+    } @empty {
+      <p class="py-8 text-center text-sm text-[#7D6B5A]">No hay productos para mostrar.</p>
+    }
+  </div>
+</section>
+
+@if (isModalOpen()) {
+  <app-product-form-modal
+    [isEditMode]="isEditMode()"
+    [product]="selectedProduct()"
+    (close)="closeModal()"
+    (save)="onSaveProduct($event)"
+  ></app-product-form-modal>
+}

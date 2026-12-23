@@ -1,0 +1,78 @@
+<section class="bg-white border border-[#E2D9CB] rounded-2xl p-6 mb-6">
+  <div class="flex items-center gap-3 mb-5">
+    <div class="w-10 h-10 rounded-xl bg-[#ECE2D0] flex items-center justify-center text-[#34251D]">
+      <img src="calendar.png" alt="Calendar icon" class="w-5 h-5" />
+    </div>
+    <div>
+      <h2 class="text-base font-bold text-[#34251D]">Productos vendidos en el periodo</h2>
+      <p class="text-md text-[#7D6B5A]">
+        @if (from && to) {
+          {{ from }} — {{ to }}
+        } @else {
+          Selecciona un rango de fechas
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-[#FAF8F5] border border-[#ECE2D0] rounded-xl p-4 mb-5 flex flex-wrap gap-4">
+    <div class="flex flex-col gap-1">
+      <label class="text-md font-semibold text-[#34251D]">Desde</label>
+      <input
+        type="date"
+        [(ngModel)]="from"
+        (ngModelChange)="onDateChange()"
+        class="px-3 py-2 rounded-lg border border-[#E2D9CB] bg-white text-md text-[#34251D] outline-none focus:border-[#34251D]"
+      />
+    </div>
+    <div class="flex flex-col gap-1">
+      <label class="text-md font-semibold text-[#34251D]">Hasta</label>
+      <input
+        type="date"
+        [(ngModel)]="to"
+        (ngModelChange)="onDateChange()"
+        class="px-3 py-2 rounded-lg border border-[#E2D9CB] bg-white text-md text-[#34251D] outline-none focus:border-[#34251D]"
+      />
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-[#ECE2D0] bg-[#FAF8F5] text-md font-semibold text-[#7D6B5A]">
+          <th class="py-3 px-4 rounded-tl-lg">Producto</th>
+          <th class="py-3 px-4">Categoría</th>
+          <th class="py-3 px-4 text-right">Unidades</th>
+          <th class="py-3 px-4 text-right rounded-tr-lg">Ingresos</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#ECE2D0] text-md">
+        @for (row of report?.Products ?? []; track row.ProductID) {
+          <tr>
+            <td class="py-3.5 px-4 font-bold text-[#34251D]">{{ row.Name }}</td>
+            <td class="py-3.5 px-4 text-[#7D6B5A]">{{ row.Category }}</td>
+            <td class="py-3.5 px-4 text-right text-[#34251D]">{{ row.Units }}</td>
+            <td class="py-3.5 px-4 text-right font-semibold text-[#34251D]">
+              {{ row.Revenue | currency:'MXN':'symbol':'1.2-2' }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="py-6 px-4 text-center text-[#7D6B5A]">
+              No hay ventas en este periodo.
+            </td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr class="border-t-2 border-[#E2D9CB] font-bold text-md text-[#34251D]">
+          <td class="py-3.5 px-4" colspan="2">Total</td>
+          <td class="py-3.5 px-4 text-right">{{ report?.TotalUnits ?? 0 }}</td>
+          <td class="py-3.5 px-4 text-right">
+            {{ (report?.TotalRevenue ?? 0) | currency:'MXN':'symbol':'1.2-2' }}
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>

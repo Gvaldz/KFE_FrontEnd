@@ -1,0 +1,27 @@
+<app-page-header title="Punto de venta"></app-page-header>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div class="lg:col-span-8">
+    <app-product-filter-bar (filterChange)="onFilterChange($event)"></app-product-filter-bar>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      @for (product of filteredProducts(); track product.ID) {
+        <app-product-card [product]="product" (add)="onAddProduct($event)"></app-product-card>
+      } @empty {
+        <p class="col-span-full text-center text-sm text-[#7D6B5A] py-8">
+          No se encontraron productos.
+        </p>
+      }
+    </div>
+  </div>
+
+  <div class="lg:col-span-4">
+    <app-order-cart
+      [items]="cart()"
+      [isSubmitting]="isSubmitting()"
+      (increment)="onIncrement($event)"
+      (decrement)="onDecrement($event)"
+      (submitSale)="onSubmitSale()"
+    ></app-order-cart>
+  </div>
+</div>

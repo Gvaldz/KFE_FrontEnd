@@ -1,0 +1,62 @@
+<aside class="bg-white border border-[#E2D9CB] rounded-2xl p-5 sticky top-6">
+  <div class="flex items-center gap-3 pb-4 border-b border-[#ECE2D0]">
+    <div class="w-10 h-10 rounded-xl bg-[#ECE2D0] flex items-center justify-center text-[#34251D]">
+      <img src="bag.png" alt="Bag icon" class="w-6 h-6" />
+    </div>
+    <div>
+      <h2 class="font-bold text-[#34251D] leading-tight text-xl">Pedido actual</h2>
+      <span class="text-md text-[#7D6B5A]">{{ totalUnits }} {{ totalUnits === 1 ? 'unidad' : 'unidades' }}</span>
+    </div>
+  </div>
+
+  @if (items.length === 0) {
+    <div class="py-10 text-center text-md text-[#7D6B5A]">
+      Agrega un producto para iniciar la venta.
+    </div>
+  } @else {
+    <div class="divide-y divide-[#ECE2D0] max-h-80 overflow-y-auto py-2">
+      @for (item of items; track item.product.ID) {
+        <div class="py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-[#34251D] truncate">{{ item.product.Name }}</p>
+            <p class="text-xs text-[#7D6B5A]">{{ item.product.Price | currency:'MXN':'symbol':'1.2-2' }} c/u</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              (click)="decrement.emit(item.product.ID)"
+              class="w-7 h-7 rounded-lg bg-[#ECE2D0] text-[#34251D] font-bold hover:bg-[#E2D9CB] cursor-pointer"
+            >-</button>
+            <span class="text-sm font-bold text-[#34251D] w-4 text-center">{{ item.quantity }}</span>
+            <button
+              type="button"
+              (click)="increment.emit(item.product.ID)"
+              class="w-7 h-7 rounded-lg bg-[#ECE2D0] text-[#34251D] font-bold hover:bg-[#E2D9CB] cursor-pointer"
+            >+</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="pt-4 border-t border-[#ECE2D0] flex flex-col gap-4">
+    <div class="flex items-baseline justify-between">
+      <span class="text-xl font-semibold text-[#34251D]">
+        Total
+        <span class="text-xl font-normal text-[#7D6B5A]">MXN</span>
+      </span>
+      <span class="text-xl font-bold text-[#34251D]">{{ totalPrice | currency:'MXN':'symbol':'1.2-2' }}</span>
+    </div>
+
+    <button
+      type="button"
+      [disabled]="items.length === 0 || isSubmitting"
+      (click)="submitSale.emit()"
+      class="w-full py-3 rounded-xl text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+      [class.bg-[#493022]]="items.length > 0"
+      [class.bg-[#9E9388]]="items.length === 0"
+    >
+      {{ isSubmitting ? 'Registrando...' : 'Registrar venta' }}
+    </button>
+  </div>
+</aside>
