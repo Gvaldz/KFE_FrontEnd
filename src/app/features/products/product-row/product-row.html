@@ -1,1 +1,33 @@
-<p>product-row works!</p>
+<div class="py-3.5 flex items-center justify-between gap-4">
+  <div class="flex items-center gap-3.5">
+    <div class="w-12 h-12 rounded-xl bg-[#EFE9DC] shrink-0"></div>
+    <div>
+      <h3 class="text-lg font-bold text-[#34251D]">Nombre del producto</h3>
+      <span class="text-sm text-[#7D6B5A]">Categoría</span>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-5">
+    <span class="text-lg font-bold text-[#34251D]">$0.00</span>
+
+    <div class="flex items-center gap-1">
+      <button
+        type="button"
+        (click)="edit.emit()"
+        class="p-2 rounded-lg text-[#7D6B5A] hover:bg-[#EFE9DC] hover:text-[#34251D] transition-colors cursor-pointer"
+        title="Editar producto"
+      >
+        <img src="pencil.png" alt="Pencil icon" class="w-6 h-6" />
+      </button>
+
+      <button
+        type="button"
+        (click)="delete.emit()"
+        class="p-2 rounded-lg text-[#7D6B5A] hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+        title="Eliminar producto"
+      >
+        <img src="trash.png" alt="Trash icon" class="w-6 h-6" />
+      </button>
+    </div>
+  </div>
+</div>

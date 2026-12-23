@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-product-row',
-  styleUrl: './product-row.css',
+  standalone: true,
   templateUrl: './product-row.html',
 })
-export class ProductRow {}
+export class ProductRow{
+  @Output() edit = new EventEmitter<void>();
+  @Output() delete = new EventEmitter<void>();
+}

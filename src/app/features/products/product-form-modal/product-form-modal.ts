@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-product-form-modal',
-  styleUrl: './product-form-modal.css',
+  standalone: true,
   templateUrl: './product-form-modal.html',
 })
-export class ProductFormModal {}
+export class ProductFormModal {
+  @Input() isEditMode = false;
+  @Output() close = new EventEmitter<void>();
+  @Output() save = new EventEmitter<void>();
+}

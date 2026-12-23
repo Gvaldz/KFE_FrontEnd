@@ -4,7 +4,7 @@
     placeholder="Buscar producto..."
     [(ngModel)]="searchTerm"
     (ngModelChange)="emitFilters()"
-    class="w-full px-4 py-3 rounded-lg border border-[#E2D9CB] bg-white text-lg text-[#3B281E] outline-none focus:border-[#3B281E] transition-colors"
+    class="w-full px-4 py-3 rounded-lg border border-[#E2D9CB] bg-white text-lg text-[#34251D] outline-none focus:border-[#34251D] transition-colors"
   />
 
   <div class="flex gap-2.5 flex-wrap">
@@ -15,8 +15,8 @@
         class="px-4 py-2 rounded-lg border font-semibold text-lg transition-colors cursor-pointer"
         [ngClass]="
           selectedCategoryId === cat.id
-            ? 'bg-[#3B281E] text-white border-[#3B281E]'
-            : 'bg-white text-[#3B281E] border-[#E2D9CB] hover:bg-[#EFE9DC]/40'
+            ? 'bg-[#34251D] text-white border-[#34251D]'
+            : 'bg-white text-[#34251D] border-[#E2D9CB] hover:bg-[#EFE9DC]/40'
         "
       >
         {{ cat.label }}
