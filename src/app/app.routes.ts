@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'pos', pathMatch: 'full' },
+  { path: '', redirectTo: 'pointOfSale', pathMatch: 'full' },
   {
     path: 'pointOfSale',
     loadComponent: () =>
-      import('./features/pointOfSales/point-of-sales-page/point-of-sales-page').then(m => m.PosPage)
+      import('./features/pointOfSales/point-of-sales-page/point-of-sales-page').then(m => m.PointOfSalesPage)
   },
   {
     path: 'productos',

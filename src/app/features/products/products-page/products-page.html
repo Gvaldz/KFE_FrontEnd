@@ -4,7 +4,7 @@
   <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
     <div>
       <h2 class="text-lg font-bold text-[#34251D]">Catálogo de productos</h2>
-      <p class="text-md text-[#7D6B5A]">0 de 0 productos</p>
+      <p class="text-md text-[#7D6B5A]">{{ filteredProducts().length }} de {{ products().length }} productos</p>
     </div>
     <button
       type="button"
@@ -18,19 +18,23 @@
   <app-product-filter-bar (filterChange)="onFilterChange($event)"></app-product-filter-bar>
 
   <div class="divide-y divide-[#ECE2D0] border-t border-[#ECE2D0]">
-    @for (row of [1, 2, 3, 4]; track row) {
+    @for (product of filteredProducts(); track product.ID) {
       <app-product-row
-        (edit)="openEditModal()"
-        (delete)="onDeleteProduct()"
+        [product]="product"
+        (edit)="openEditModal($event)"
+        (delete)="onDeleteProduct($event)"
       ></app-product-row>
+    } @empty {
+      <p class="py-8 text-center text-sm text-[#7D6B5A]">No hay productos para mostrar.</p>
     }
   </div>
 </section>
 
-@if (isModalOpen) {
+@if (isModalOpen()) {
   <app-product-form-modal
-    [isEditMode]="isEditMode"
+    [isEditMode]="isEditMode()"
+    [product]="selectedProduct()"
     (close)="closeModal()"
-    (save)="onSaveProduct()"
+    (save)="onSaveProduct($event)"
   ></app-product-form-modal>
 }
